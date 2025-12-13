@@ -5,10 +5,12 @@ import { Product } from "@/types/products";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useCart } from "@/hooks/useCart";
 
 export default function ProductDetailPage() {
   const params = useParams();
   const productId = params.id as string;
+  const { addToCart } = useCart();
 
   const {
     data: product,
@@ -100,7 +102,10 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="pt-4">
-              <button className="w-full py-3 bg-cyan-600 text-white font-semibold rounded-lg hover:bg-cyan-700 transition-colors cursor-pointer">
+              <button
+                onClick={() => product && addToCart(product)}
+                className="w-full py-3 bg-cyan-600 text-white font-semibold rounded-lg hover:bg-cyan-700 transition-colors cursor-pointer"
+              >
                 Agregar al carrito
               </button>
             </div>

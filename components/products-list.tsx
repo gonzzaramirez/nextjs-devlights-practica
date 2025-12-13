@@ -1,16 +1,14 @@
-"use client";
-
 import ProductCard from "@/components/product-card";
 import ProductCardSkeleton from "@/components/product-card-skeleton";
 import { Product } from "@/types/products";
 import { useFetch } from "@/hooks/useFetch";
 
-export default function ProductsList() {
-  const {
-    data: products,
-    loading,
-    error,
-  } = useFetch<Product[]>("https://fakestoreapi.com/products");
+export default function ProductsList({ category }: { category?: string }) {
+  const url = category
+    ? `https://fakestoreapi.com/products/category/${category}`
+    : "https://fakestoreapi.com/products";
+
+  const { data: products, loading, error } = useFetch<Product[]>(url);
 
   if (loading) {
     return (

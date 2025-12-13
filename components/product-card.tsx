@@ -1,8 +1,19 @@
+"use client";
+
 import { Product } from "@/types/products";
 import Image from "next/image";
 import Link from "next/link";
+import { useCart } from "@/hooks/useCart";
 
 export default function ProductCard({ product }: { product: Product }) {
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product);
+  };
+
   return (
     <Link href={`/products/${product.id}`}>
       <div className="bg-gray-100 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow cursor-pointer">
@@ -22,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.title}
           </h2>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-3">
             <span className="text-xl font-bold text-gray-900">
               ${product.price}
             </span>
@@ -30,6 +41,13 @@ export default function ProductCard({ product }: { product: Product }) {
               ⭐ {product.rating.rate} ({product.rating.count})
             </span>
           </div>
+
+          <button
+            onClick={handleAddToCart}
+            className="w-full py-2 bg-cyan-600 text-white font-semibold rounded-lg hover:bg-cyan-700 transition-colors cursor-pointer"
+          >
+            Agregar al carrito
+          </button>
         </div>
       </div>
     </Link>
